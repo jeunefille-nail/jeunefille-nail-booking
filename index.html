@@ -159,7 +159,18 @@ lineInit423=init423();
 let info425={ranges:[],minimums:[],policy:null};
 async function loadInfo425(){info425=await rpc('nail425_info');return info425;}
 function period425(d){return info425.ranges.find(r=>d>=r.anchor_month&&d<=r.end_date)?.anchor_month||d.slice(0,7)+'-01'}
-function minimum425(){let dates=[C.date1,C.date2].filter(Boolean);let m=info425.minimums.filter(r=>dates.some(d=>d>=r.from_date&&d<=r.to_date));return m.map(r=>`<div class="notice">特殊日期低消：${esc(r.from_date)}～${esc(r.to_date)}，NT$${esc(r.amount)}（現場收費，非線上扣款）</div>`).join('')}
+function minimum425() {
+  let dates = [C.date1, C.date2].filter(Boolean);
+  let m = info425.minimums.filter(r =>
+    dates.some(d => d >= r.from_date && d <= r.to_date)
+  );
+  return m.map(r => `<div class="notice" style="background:#eee4d9;border:1px solid #d9c9b9;border-radius:14px;padding:16px;margin:14px 0;color:#6d5140;line-height:1.8;">
+    <div style="font-size:16px;font-weight:700;">特殊日期低消提醒</div>
+    <div style="font-size:14px;">${esc(r.from_date)} ～ ${esc(r.to_date)}</div>
+    <div style="font-size:23px;font-weight:700;margin:6px 0;">最低消費 NT$${esc(r.amount)}</div>
+    <div style="font-size:14px;">含卸甲費用，現場收費，非線上扣款。</div>
+  </div>`).join('');
+}
 async function showPolicy425(){try{await loadInfo425();modal421(`<h2>jeunefille nail 預約規定</h2><div style="white-space:pre-wrap;line-height:1.8">${esc(info425.policy.body)}</div><h3>特殊開放區間</h3>${info425.ranges.map(r=>`<p>${esc(r.anchor_month)}～${esc(r.end_date)}</p>`).join('')||'依每月正常開放時間'}<h3>特殊日期低消</h3>${info425.minimums.map(r=>`<p>${esc(r.from_date)}～${esc(r.to_date)}｜NT$${esc(r.amount)}</p>`).join('')||'無特別設定'}`)}catch(e){alert(e.message)}}
 async function preview425(m=new Date(Date.now()+8*3600000).toISOString().slice(0,7),day=''){
  if(!/^\d{4}-\d{2}$/.test(m))return;
